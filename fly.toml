@@ -1,0 +1,34 @@
+# Fly.io config. Change "app" to a unique name, then follow docs/DEPLOYMENT.md.
+app = "ru-newark-course-sniper"
+primary_region = "iad"   # Ashburn, VA (East Coast). "ewr" also works if listed by `fly platform regions`.
+
+[build]
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "8080"
+  DATABASE_PATH = "/data/sniper.db"
+  DESKTOP_NOTIFICATIONS = "false"
+  POLL_SECONDS = "60"
+
+[mounts]
+  source = "sniper_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # The monitor runs in the background, so the machine must NEVER auto-stop.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "60s"
+    timeout = "5s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

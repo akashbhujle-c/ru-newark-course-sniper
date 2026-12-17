@@ -1,0 +1,19 @@
+# Any Linux VPS (Hetzner, DigitalOcean, Oracle Free Tier, a Raspberry Pi…):
+#   cp .env.example .env   # fill in secrets, set DASHBOARD_PASSWORD
+#   docker compose up -d --build
+services:
+  sniper:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8080
+      DATABASE_PATH: /data/sniper.db
+      DESKTOP_NOTIFICATIONS: "false"
+    ports:
+      - "8080:8080"
+    volumes:
+      - sniper-data:/data
+volumes:
+  sniper-data:
